@@ -33,19 +33,10 @@
     .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4); }
     .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--gold); }
     .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
-
-    /* HERO - AFFICHE EN FOND */
-    .hero {
-      min-height: 100vh;
-      padding: 7rem 1.5rem 4rem;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.85)), url('affiche.jpg') center / cover no-repeat;
-      text-align: center;
-      position: relative;
-    }
+    .hero { min-height: 100vh; padding: 7rem 1.5rem 4rem; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.85)), url('affiche.jpg') center / cover no-repeat; text-align: center; position: relative; }
     .hero-content { max-width: 900px; margin: 0 auto; }
     .badge { display: inline-block; padding: 0.4rem 1.2rem; border-radius: 999px; border: 1px solid var(--border); background: rgba(0,0,0,0.55); color: var(--gold-light); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; }
-    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; background: linear-gradient(to right, #fff, var(--gold-light), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.75rem; text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; background: linear-gradient(to right, #fff, var(--gold-light), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.75rem; }
     .hero-subtitle { font-size: clamp(1.2rem, 2.5vw, 1.75rem); color: var(--text-main); font-weight: 300; margin-bottom: 1.5rem; }
     .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; color: #e5e5e5; font-size: 1rem; margin-bottom: 2.5rem; }
     .hero-meta span strong { color: var(--emerald); }
@@ -54,13 +45,10 @@
     .time-box .num { display: block; font-family: 'Cinzel', serif; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; color: var(--gold); line-height: 1; }
     .time-box .label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-top: 0.4rem; }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-
     section { padding: 5rem 1.5rem; max-width: 1200px; margin: 0 auto; }
     .section-title { text-align: center; margin-bottom: 3rem; }
     .section-title span { color: var(--emerald); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 600; }
     .section-title h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--gold-light); margin-top: 0.4rem; }
-
-    /* MEDIA - VIDEO & AFFICHE PLEIN ESPACE */
     .media-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2rem; align-items: stretch; }
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; }
     .card h3 { color: var(--gold); margin-bottom: 1rem; font-size: 1.25rem; }
@@ -71,18 +59,6 @@
     .poster-wrapper { position: relative; overflow: hidden; cursor: zoom-in; background: #000; height: 420px; border-radius: 0 0 20px 20px; flex: 1; }
     .poster-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
     .poster-wrapper:hover img { transform: scale(1.03); }
-
-    /* ARTISTES AVEC PHOTOS */
-    .artists-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.25rem; }
-    .artist-card { background: linear-gradient(180deg, var(--bg-elevated), var(--bg-card)); border: 1px solid var(--border); border-radius: 16px; padding: 0; text-align: center; transition: transform 0.3s, border-color 0.3s; overflow: hidden; }
-    .artist-card:hover { transform: translateY(-4px); border-color: var(--gold); }
-    .artist-photo { width: 100%; height: 230px; overflow: hidden; }
-    .artist-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .artist-info { padding: 1.1rem 1rem 1.4rem; }
-    .artist-dot { width: 10px; height: 10px; background: var(--emerald); border-radius: 50%; margin: 0 auto 0.6rem; box-shadow: 0 0 12px var(--emerald); }
-    .artist-card h4 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.1rem; letter-spacing: 1px; }
-    .artist-card p { color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem; }
-
     .ticket-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .ticket-tier { border: 1px solid var(--border); background: var(--bg-elevated); border-radius: 16px; padding: 1.25rem; margin-bottom: 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s; }
     .ticket-tier.active { border-color: var(--gold); background: rgba(212, 175, 55, 0.1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.15); }
@@ -117,7 +93,6 @@
       <a href="#" class="brand">BOUGAL TALL EVENTS</a>
       <nav>
         <a href="#media">Vidéo & Affiche</a>
-        <a href="#artistes">Artistes</a>
         <a href="#billetterie">Billetterie</a>
         <a href="#lieu">Localisation</a>
       </nav>
@@ -159,18 +134,6 @@
         <h3>Affiche officielle</h3>
         <div class="poster-wrapper" onclick="openLightbox()"><img src="affiche.jpg" alt="Affiche officielle Dîner de Gala Culturel & Solidaire" /></div>
       </div>
-    </div>
-  </section>
-
-  <section id="artistes">
-    <div class="section-title"><span>Line-up</span><h2>Les Artistes Invités</h2></div>
-    <div class="artists-grid">
-      <div class="artist-card"><div class="artist-photo"><img src="LOUBABE.jpg" alt="Loubabe"></div><div class="artist-info"><div class="artist-dot"></div><h4>Loubabe</h4><p>Artiste invitée</p></div></div>
-      <div class="artist-card"><div class="artist-photo"><img src="LEILA.jpg" alt="Leila"></div><div class="artist-info"><div class="artist-dot"></div><h4>Leila</h4><p>Artiste invitée</p></div></div>
-      <div class="artist-card"><div class="artist-photo"><img src="CEEPEE.jpg" alt="Ceepee"></div><div class="artist-info"><div class="artist-dot"></div><h4>Ceepee</h4><p>Artiste invité</p></div></div>
-      <div class="artist-card"><div class="artist-photo"><img src="IDY LE NEG.jpg" alt="Idy Le Neg"></div><div class="artist-info"><div class="artist-dot"></div><h4>Idy Le Neg</h4><p>Artiste invité</p></div></div>
-      <div class="artist-card"><div class="artist-photo"><img src="SOLDIER HEMS.jpg" alt="Soldier Hems"></div><div class="artist-info"><div class="artist-dot"></div><h4>Soldier Hems</h4><p>Artiste invité</p></div></div>
-      <div class="artist-card"><div class="artist-photo"><img src="MOZBI.jpg" alt="Mozbi"></div><div class="artist-info"><div class="artist-dot"></div><h4>Mozbi</h4><p>Artiste invité</p></div></div>
     </div>
   </section>
 
