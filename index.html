@@ -6,110 +6,295 @@
   <title>Dîner de Gala Culturel & Solidaire | Bougal Tall Events</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg-dark:#060606; --bg-card:#111111; --bg-elevated:#171717; --gold:#d4af37; --gold-light:#f3e5ab; --gold-dark:#aa7c11; --emerald:#10b981; --text-main:#f5f5f5; --text-muted:#a3a3a3; --border:rgba(212,175,55,0.25); }
+    :root{--bg:#09090b;--surface:#121215;--surface-hover:#1a1a1f;--border:rgba(255,255,255,0.1);--border-gold:rgba(212,175,55,0.45);--gold:#d4af37;--gold-hover:#e5c158;--text:#fafafa;--text-muted:#a1a1aa;--emerald:#10b981;--warning-bg:rgba(245,158,11,0.12);--warning-text:#fcd34d}
     *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg-dark);color:var(--text-main);line-height:1.6;overflow-x:hidden}
-    h1,h2,h3,.font-serif{font-family:'Cinzel',serif}
-    header{position:fixed;top:0;width:100%;z-index:100;background:rgba(6,6,6,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-    .nav-container{max-width:1200px;margin:0 auto;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
-    .brand{font-family:'Cinzel',serif;font-weight:800;font-size:1.1rem;color:var(--gold);letter-spacing:2px;text-decoration:none}
-    nav a{color:var(--text-main);text-decoration:none;margin-left:1.5rem;font-size:.9rem;font-weight:500}
-    nav a:hover{color:var(--gold)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.75rem;border-radius:999px;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:all .3s;font-size:.95rem}
-    .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dark));color:#000;box-shadow:0 8px 25px rgba(212,175,55,.25)}
-    .btn-gold:hover{transform:translateY(-2px)}
-    .btn-outline{background:transparent;color:var(--gold-light);border:1px solid var(--gold)}
-    .btn-outline:hover{background:rgba(212,175,55,.1)}
-    .hero{min-height:100vh;padding:7rem 1.5rem 4rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.85)),url('affiche.jpg') center/cover no-repeat;text-align:center}
-    .hero-content{max-width:900px;margin:0 auto}
-    .badge{display:inline-block;padding:.4rem 1.2rem;border-radius:999px;border:1px solid var(--border);background:rgba(0,0,0,.55);color:var(--gold-light);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem}
-    .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.1;background:linear-gradient(to right,#fff,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.75rem}
-    .hero-subtitle{font-size:clamp(1.2rem,2.5vw,1.75rem);font-weight:300;margin-bottom:1.5rem}
-    .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;font-size:1rem;margin-bottom:2.5rem}
-    .hero-meta span strong{color:var(--emerald)}
-    .countdown{display:grid;grid-template-columns:repeat(4,minmax(75px,120px));gap:1rem;justify-content:center;margin:0 auto 2.5rem}
-    .time-box{background:rgba(17,17,17,.9);border:1px solid var(--border);border-radius:16px;padding:1.1rem .75rem}
-    .time-box .num{display:block;font-family:'Cinzel',serif;font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:var(--gold);line-height:1}
-    .time-box .label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-top:.4rem}
-    .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
-    section{padding:5rem 1.5rem;max-width:1200px;margin:0 auto}
-    .section-title{text-align:center;margin-bottom:3rem}
-    .section-title span{color:var(--emerald);text-transform:uppercase;letter-spacing:2px;font-size:.85rem;font-weight:600}
-    .section-title h2{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--gold-light);margin-top:.4rem}
-    .media-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:stretch}
-    .card{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:1.5rem}
-    .card h3{color:var(--gold);margin-bottom:1rem;font-size:1.25rem}
-    .media-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
-    .media-card h3{padding:1.2rem 1.2rem 0}
-    .video-wrapper{width:100%;height:420px;background:#000;overflow:hidden;border-radius:0 0 20px 20px;flex:1}
-    .video-wrapper video{width:100%;height:100%;object-fit:cover;display:block}
-    .poster-wrapper{overflow:hidden;cursor:zoom-in;background:#000;height:420px;border-radius:0 0 20px 20px;flex:1}
-    .poster-wrapper img{width:100%;height:100%;object-fit:cover;display:block}
-    .ticket-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-    .ticket-tier{border:1px solid var(--border);background:var(--bg-elevated);border-radius:16px;padding:1.25rem;margin-bottom:1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-    .ticket-tier.active{border-color:var(--gold);background:rgba(212,175,55,.1)}
-    .ticket-tier h4{font-family:'Cinzel',serif;color:var(--gold-light);font-size:1.2rem}
-    .ticket-tier p{font-size:.85rem;color:var(--text-muted)}
-    .price-tag{font-weight:700;font-size:1.25rem;color:var(--gold);white-space:nowrap}
-    .form-group{margin-bottom:1rem}
-    .form-group label{display:block;font-size:.85rem;color:var(--text-muted);margin-bottom:.4rem}
-    .form-group input,.form-group select{width:100%;padding:.85rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0a0a0a;color:#fff;font-family:inherit;font-size:.95rem}
-    .total-box{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-top:1px solid rgba(255,255,255,.1);margin-bottom:1.25rem;font-size:1.1rem}
-    .total-box strong{color:var(--gold);font-size:1.4rem}
-    .map-container{width:100%;height:380px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
-    .map-container iframe{width:100%;height:100%;border:0}
-    .location-info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.25rem}
-    footer{border-top:1px solid var(--border);background:#040404;padding:3rem 1.5rem;text-align:center;color:var(--text-muted)}
-    .infoline{margin:1rem 0;font-size:1.1rem;color:var(--gold-light);font-weight:600}
-    .infoline a{color:var(--gold-light);text-decoration:none;margin:0 .5rem}
-    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;align-items:center;justify-content:center;padding:1.5rem}
+    body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:80px}
+    @media(min-width:960px){body{padding-bottom:0}}
+    h1,h2,h3,.font-serif{font-family:'Cinzel',serif;letter-spacing:.02em}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;z-index:50;background:rgba(9,9,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-inner{max-width:1180px;margin:0 auto;padding:.9rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-family:'Cinzel',serif;font-weight:700;font-size:1rem;color:var(--gold);letter-spacing:1.5px}
+    .nav-links{display:none;gap:1.75rem;font-size:.875rem;color:var(--text-muted);font-weight:500}
+    .nav-links a:hover{color:var(--text)}
+    @media(min-width:768px){.nav-links{display:flex}}
+    .container{max-width:1180px;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+    .layout-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:start}
+    @media(min-width:960px){.layout-grid{grid-template-columns:1.35fr .85fr;padding-top:1rem}}
+    .poster-hero{position:relative;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);aspect-ratio:16/9;cursor:zoom-in;margin-bottom:1.75rem}
+    .poster-hero img{width:100%;height:100%;object-fit:cover;display:block}
+    .poster-badge{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.75);color:#fff;font-size:.75rem;padding:.35rem .75rem;border-radius:999px;border:1px solid rgba(255,255,255,.15)}
+    .event-tag{display:inline-flex;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:.75rem}
+    .event-title{font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;margin-bottom:.5rem}
+    .event-subtitle{font-size:1.15rem;color:var(--text-muted);margin-bottom:1.5rem}
+    .meta-list{display:flex;flex-direction:column;gap:1rem;padding:1.25rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1.75rem}
+    @media(min-width:600px){.meta-list{flex-direction:row;gap:2.5rem}}
+    .meta-item{display:flex;align-items:center;gap:.85rem}
+    .meta-icon{width:42px;height:42px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .meta-label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase}
+    .meta-value{font-size:.95rem;font-weight:600}
+    .countdown-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:2.25rem;text-align:center}
+    .cd-num{font-size:1.5rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+    .cd-lbl{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;margin-top:.2rem}
+    .content-block{margin-bottom:2.5rem}
+    .block-title{font-size:1.25rem;margin-bottom:1rem}
+    .video-box,.map-box{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#000}
+    .video-box{aspect-ratio:16/9}
+    .video-box video{width:100%;height:100%;object-fit:cover;display:block}
+    .map-box{height:280px;margin-bottom:.85rem}
+    .map-box iframe{width:100%;height:100%;border:0}
+    .link-subtle{font-size:.875rem;color:var(--gold);font-weight:500}
+    .booking-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.5rem}
+    @media(min-width:960px){.booking-sidebar{position:sticky;top:84px}}
+    .booking-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+    .booking-header h2{font-size:1.15rem;font-family:'Inter',sans-serif;font-weight:700}
+    .secure-tag{font-size:.75rem;color:var(--emerald);font-weight:500}
+    .tier-card{border:1.5px solid var(--border);background:var(--bg);border-radius:12px;padding:1rem;margin-bottom:.75rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .tier-card.active{border-color:var(--gold);background:rgba(212,175,55,.06)}
+    .tier-name{font-weight:700;font-size:.95rem}
+    .tier-desc{font-size:.8rem;color:var(--text-muted);margin-top:.15rem}
+    .tier-price{font-weight:700;font-size:1.05rem;color:var(--gold);white-space:nowrap}
+    .form-section{margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+    .field{margin-bottom:.9rem}
+    .field label{display:block;font-size:.8rem;font-weight:500;color:var(--text-muted);margin-bottom:.35rem}
+    .field input{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem}
+    .qty-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+    .qty-control{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+    .qty-btn{width:36px;height:36px;background:transparent;border:none;color:var(--text);font-size:1.15rem;cursor:pointer}
+    .qty-val{width:32px;text-align:center;font-weight:600;font-size:.95rem}
+    .summary-row{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;padding:.85rem 0;border-top:1px solid var(--border);margin-bottom:1rem}
+    .summary-total{font-size:1.35rem;font-weight:700}
+    .btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.25rem;border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer;border:none}
+    .btn-primary{background:var(--gold);color:#09090b}
+    .btn-whatsapp{background:#22c55e;color:#052e16;font-weight:700}
+    .form-note{font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:.75rem}
+    .mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(18,18,21,.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:.85rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    @media(min-width:960px){.mobile-bar{display:none}}
+    .mobile-bar .price-from{font-size:.75rem;color:var(--text-muted)}
+    .mobile-bar .price-val{font-size:1.05rem;font-weight:700;color:var(--gold)}
+    .mobile-bar .btn{width:auto;padding:.7rem 1.25rem;font-size:.875rem}
+    footer{border-top:1px solid var(--border);padding:2.5rem 1.25rem;text-align:center;color:var(--text-muted);font-size:.85rem}
+    .infoline{margin:.75rem 0;color:var(--text);font-weight:500}
+    .infoline a{color:var(--gold);margin:0 .35rem}
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:1.25rem}
     .modal.active{display:flex}
-    .modal-content{background:var(--bg-card);border:1px solid var(--gold);border-radius:20px;padding:2rem;max-width:480px;width:100%;text-align:center;position:relative}
-    .modal-content img.lightbox-img{max-height:80vh;width:auto;max-width:100%;border-radius:10px}
-    .close-btn{position:absolute;top:1rem;right:1rem;background:transparent;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
-    .qr-box{background:#fff;padding:.75rem;border-radius:12px;display:inline-block;margin:1.25rem 0}
-    .ticket-details{text-align:left;background:var(--bg-elevated);padding:1rem;border-radius:12px;font-size:.9rem;margin-bottom:1.25rem;border:1px solid rgba(255,255,255,.08)}
-    .status-pending{display:inline-block;background:#422006;color:#fde68a;border:1px solid #f59e0b;padding:.4rem 1rem;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:1rem}
-    @media(max-width:900px){.media-grid,.ticket-layout{grid-template-columns:1fr}nav{display:none}.video-wrapper,.poster-wrapper{height:340px}}
+    .modal-card{background:var(--surface);border:1px solid var(--border-gold);border-radius:18px;padding:1.75rem;max-width:440px;width:100%;text-align:center;position:relative;max-height:92vh;overflow-y:auto}
+    .close-btn{position:absolute;top:.85rem;right:1rem;background:transparent;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer}
+    .status-badge{display:inline-block;background:var(--warning-bg);color:var(--warning-text);border:1px solid rgba(245,158,11,.35);padding:.35rem .85rem;border-radius:999px;font-size:.75rem;font-weight:600;margin:.75rem 0}
+    .qr-wrap{background:#fff;padding:.75rem;border-radius:12px;display:inline-block;margin:1rem 0}
+    .ticket-summary{text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem;font-size:.85rem;line-height:1.65;margin-bottom:1.25rem}
+    .lightbox-img{max-height:85vh;max-width:100%;border-radius:12px}
   </style>
 </head>
 <body>
-  <header><div class="nav-container"><a href="#" class="brand">BOUGAL TALL EVENTS</a><nav><a href="#media">Vidéo & Affiche</a><a href="#billetterie">Billetterie</a><a href="#lieu">Localisation</a></nav></div></header>
-  <section class="hero"><div class="hero-content"><div class="badge">Bougal Tall Events présente</div><h1>Dîner de Gala</h1><p class="hero-subtitle">Culturel &amp; Solidaire</p><div class="hero-meta"><span>📅 <strong>02 Janvier 2027</strong></span><span>📍 <strong>Au Lou Loua de Nouakchott</strong></span></div><div class="countdown" id="countdown"><div class="time-box"><span class="num" id="days">00</span><span class="label">Jours</span></div><div class="time-box"><span class="num" id="hours">00</span><span class="label">Heures</span></div><div class="time-box"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div><div class="time-box"><span class="num" id="seconds">00</span><span class="label">Secondes</span></div></div><div class="hero-actions"><a href="#billetterie" class="btn btn-gold">Réserver mon ticket</a><a href="#media" class="btn btn-outline">Voir la vidéo &amp; l'affiche</a></div></div></section>
-  <section id="media"><div class="section-title"><span>Médias officiels</span><h2>Bande-annonce &amp; Affiche</h2></div><div class="media-grid"><div class="card media-card"><h3>Vidéo publicitaire officielle</h3><div class="video-wrapper"><video controls preload="metadata" poster="affiche.jpg"><source src="publicité.mp4" type="video/mp4" /></video></div></div><div class="card media-card"><h3>Affiche officielle</h3><div class="poster-wrapper" onclick="openLightbox()"><img src="affiche.jpg" alt="Affiche officielle" /></div></div></div></section>
-  <section id="billetterie"><div class="section-title"><span>Réservation en ligne</span><h2>Choisissez Votre Ticket</h2></div><div class="ticket-layout"><div class="card"><h3>Catégories disponibles</h3><div class="ticket-tier active" onclick="selectTier('VIP',1000,this)"><div><h4>Ticket VIP</h4><p>Accès au Dîner de Gala &amp; concerts</p></div><div class="price-tag">1 000 MRU</div></div><div class="ticket-tier" onclick="selectTier('VVIP',1500,this)"><div><h4>Ticket VVIP</h4><p>Placement privilégié &amp; espace d'honneur</p></div><div class="price-tag">1 500 MRU</div></div></div><div class="card"><h3>Vos informations</h3><form id="ticketForm"><div class="form-group"><label>Nom complet</label><input type="text" id="fullName" placeholder="Ex : Amadou Diallo" required /></div><div class="form-group"><label>Numéro de téléphone / WhatsApp</label><input type="tel" id="phone" placeholder="Ex : +222 37 04 53 13" required /></div><div class="form-group"><label>Nombre de tickets</label><select id="quantity" onchange="updateTotal()"><option value="1">1 ticket</option><option value="2">2 tickets</option><option value="3">3 tickets</option><option value="4">4 tickets</option><option value="5">5 tickets</option></select></div><div class="total-box"><span>Total à payer (<span id="selectedTierLabel">VIP</span>)</span><strong id="totalPrice">1 000 MRU</strong></div><button type="submit" class="btn btn-gold" style="width:100%">Générer mon billet électronique</button></form></div></div></section>
-  <section id="lieu"><div class="section-title"><span>Géolocalisation</span><h2>Au Lou Loua de Nouakchott</h2></div><div class="card"><div class="map-container"><iframe src="https://www.google.com/maps?q=Lou+Loua+Nouakchott+Mauritanie&output=embed" loading="lazy"></iframe></div><div class="location-info"><div><h3>Le Lou Loua — Nouakchott, Mauritanie</h3><p style="color:var(--text-muted);font-size:.9rem">Date : Samedi 02 Janvier 2027</p></div><a href="https://www.google.com/maps/search/?api=1&query=Lou+Loua+Nouakchott+Mauritanie" target="_blank" class="btn btn-outline">Ouvrir dans Google Maps</a></div></div></section>
-  <footer><p class="font-serif" style="color:var(--gold);letter-spacing:2px;font-size:1.1rem">BOUGAL TALL EVENTS</p><div class="infoline">Infoline : <a href="tel:+22237045313">+222 37 04 53 13</a> • <a href="tel:+22243156943">43 15 69 43</a> • <a href="tel:+22238374546">38 37 45 46</a></div><p style="font-size:.85rem">&copy; 2026-2027 Dîner de Gala Culturel &amp; Solidaire. Tous droits réservés.</p></footer>
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">BOUGAL TALL EVENTS</a>
+      <nav class="nav-links">
+        <a href="#video">Bande-annonce</a>
+        <a href="#lieu">Accès &amp; Lieu</a>
+        <a href="#billetterie">Billetterie</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="modal" id="ticketModal"><div class="modal-content"><button class="close-btn" onclick="closeModal('ticketModal')">&times;</button><h3 class="font-serif" style="color:var(--gold)">Votre Billet est prêt !</h3><div class="status-pending">⏳ EN ATTENTE DE VALIDATION</div><p style="color:var(--text-muted);font-size:.85rem">1. Faites une capture de ce QR<br>2. Envoyez-la sur WhatsApp avec votre preuve de paiement<br>3. Attendez que Bougal Tall Events valide votre billet.</p><div class="qr-box"><img id="qrImage" src="" alt="QR Code Billet" width="170" height="170" /></div><div class="ticket-details" id="ticketDetails"></div><a id="whatsappBtn" href="#" target="_blank" class="btn btn-gold" style="width:100%;margin-bottom:.5rem">Envoyer sur WhatsApp pour valider</a><p style="font-size:.8rem;color:#888">Sans validation sur WhatsApp, ce billet ne sera PAS accepté à l'entrée.</p></div></div>
-  <div class="modal" id="lightboxModal" onclick="closeModal('lightboxModal')"><div class="modal-content" style="max-width:700px;background:transparent;border:none" onclick="event.stopPropagation()"><button class="close-btn" onclick="closeModal('lightboxModal')" style="top:-2rem;right:0">&times;</button><img src="affiche.jpg" class="lightbox-img" /></div></div>
+  <main class="container">
+    <div class="layout-grid">
+      <div>
+        <div class="poster-hero" onclick="openLightbox()">
+          <img src="affiche.jpg" alt="Affiche officielle Dîner de Gala" />
+          <span class="poster-badge">🔍 Agrandir l'affiche</span>
+        </div>
 
+        <div class="event-tag">● Bougal Tall Events présente</div>
+        <h1 class="event-title">Dîner de Gala</h1>
+        <p class="event-subtitle">Édition Culturelle &amp; Solidaire — Nouakchott</p>
+
+        <div class="meta-list">
+          <div class="meta-item">
+            <div class="meta-icon">📅</div>
+            <div>
+              <div class="meta-label">Date &amp; Heure</div>
+              <div class="meta-value">Samedi 02 Janvier 2027 • 20h00</div>
+            </div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-icon">📍</div>
+            <div>
+              <div class="meta-label">Lieu</div>
+              <div class="meta-value">Le Lou Loua, Nouakchott</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="countdown-bar" id="countdown">
+          <div><div class="cd-num" id="days">00</div><div class="cd-lbl">Jours</div></div>
+          <div><div class="cd-num" id="hours">00</div><div class="cd-lbl">Heures</div></div>
+          <div><div class="cd-num" id="minutes">00</div><div class="cd-lbl">Min</div></div>
+          <div><div class="cd-num" id="seconds">00</div><div class="cd-lbl">Sec</div></div>
+        </div>
+
+        <section class="content-block" id="video">
+          <h2 class="block-title font-serif">Bande-annonce officielle</h2>
+          <div class="video-box">
+            <video controls preload="metadata" poster="affiche.jpg">
+              <source src="publicité.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </section>
+
+        <section class="content-block" id="lieu">
+          <h2 class="block-title font-serif">Accès &amp; Localisation</h2>
+          <div class="map-box">
+            <iframe src="https://www.google.com/maps?q=Lou+Loua+Nouakchott+Mauritanie&output=embed" loading="lazy"></iframe>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Lou+Loua+Nouakchott+Mauritanie" target="_blank" class="link-subtle">
+            Ouvrir l'itinéraire dans Google Maps →
+          </a>
+        </section>
+      </div>
+
+      <aside class="booking-sidebar" id="billetterie">
+        <div class="booking-header">
+          <h2>Billets</h2>
+          <span class="secure-tag">✓ Billet électronique QR</span>
+        </div>
+
+        <div class="tier-card active" onclick="selectTier('VIP',1000,this)">
+          <div>
+            <div class="tier-name">Ticket VIP</div>
+            <div class="tier-desc">Accès au Dîner de Gala &amp; concerts</div>
+          </div>
+          <div class="tier-price">1 000 MRU</div>
+        </div>
+
+        <div class="tier-card" onclick="selectTier('VVIP',1500,this)">
+          <div>
+            <div class="tier-name">Ticket VVIP</div>
+            <div class="tier-desc">Placement privilégié &amp; espace d'honneur</div>
+          </div>
+          <div class="tier-price">1 500 MRU</div>
+        </div>
+
+        <form id="ticketForm" class="form-section">
+          <div class="qty-row">
+            <span style="font-size:.9rem;font-weight:500">Nombre de billets</span>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span class="qty-val" id="qtyDisplay">1</span>
+              <button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <input type="hidden" id="quantity" value="1" />
+          </div>
+
+          <div class="field">
+            <label for="fullName">Nom complet</label>
+            <input type="text" id="fullName" placeholder="Ex : Amadou Diallo" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">Téléphone / WhatsApp</label>
+            <input type="tel" id="phone" placeholder="Ex : +222 37 04 53 13" required />
+          </div>
+
+          <div class="summary-row">
+            <span style="color:var(--text-muted)">Total (<span id="selectedTierLabel">VIP</span>)</span>
+            <span class="summary-total" id="totalPrice">1 000 MRU</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Générer mon billet</button>
+          <p class="form-note">Validation rapide via WhatsApp avec preuve de paiement.</p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <div class="mobile-bar">
+    <div>
+      <div class="price-from">Billets à partir de</div>
+      <div class="price-val">1 000 MRU</div>
+    </div>
+    <a href="#billetterie" class="btn btn-primary">Réserver</a>
+  </div>
+
+  <footer>
+    <p class="font-serif" style="color:var(--gold);letter-spacing:2px">BOUGAL TALL EVENTS</p>
+    <div class="infoline">
+      Infoline : <a href="tel:+22237045313">+222 37 04 53 13</a> • <a href="tel:+22243156943">43 15 69 43</a> • <a href="tel:+22238374546">38 37 45 46</a>
+    </div>
+    <p>&copy; 2026-2027 Dîner de Gala Culturel &amp; Solidaire. Tous droits réservés.</p>
+  </footer>
+
+  <div class="modal" id="ticketModal">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal('ticketModal')">&times;</button>
+      <h3 class="font-serif" style="color:var(--gold);font-size:1.2rem">Votre Billet est prêt</h3>
+      <div class="status-badge">⏳ EN ATTENTE DE VALIDATION</div>
+      <p style="color:var(--text-muted);font-size:.82rem">1. Capture d'écran du QR.<br>2. Envoi WhatsApp + preuve de paiement.<br>3. Validation par Bougal Tall Events.</p>
+      <div class="qr-wrap"><img id="qrImage" src="" alt="QR Code Billet" width="165" height="165" /></div>
+      <div class="ticket-summary" id="ticketDetails"></div>
+      <a id="whatsappBtn" href="#" target="_blank" class="btn btn-whatsapp">Envoyer sur WhatsApp pour valider</a>
+    </div>
+  </div>
+
+  <div class="modal" id="lightboxModal" onclick="closeModal('lightboxModal')">
+    <div class="modal-card" style="background:transparent;border:none;max-width:720px" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeModal('lightboxModal')" style="top:-2.2rem;right:0">&times;</button>
+      <img src="affiche.jpg" class="lightbox-img" alt="Affiche en grand" />
+    </div>
+  </div>
   <script>
     const eventDate = new Date("2027-01-02T20:00:00Z").getTime();
-    function updateCountdown(){ const now=new Date().getTime(); const d=eventDate-now; if(d<=0){document.getElementById("countdown").innerHTML="<p>Événement commencé !</p>";return;} document.getElementById("days").textContent=String(Math.floor(d/(1000*60*60*24))).padStart(2,"0"); document.getElementById("hours").textContent=String(Math.floor((d%(1000*60*60*24))/(1000*60*60))).padStart(2,"0"); document.getElementById("minutes").textContent=String(Math.floor((d%(1000*60*60))/(1000*60))).padStart(2,"0"); document.getElementById("seconds").textContent=String(Math.floor((d%(1000*60))/1000)).padStart(2,"0"); }
-    setInterval(updateCountdown,1000); updateCountdown();
-    let selectedTier="VIP"; let selectedPrice=1000;
-    function selectTier(tier,price,el){ selectedTier=tier; selectedPrice=price; document.querySelectorAll(".ticket-tier").forEach(t=>t.classList.remove("active")); el.classList.add("active"); document.getElementById("selectedTierLabel").textContent=tier; updateTotal(); }
-    function updateTotal(){ const qty=parseInt(document.getElementById("quantity").value,10); document.getElementById("totalPrice").textContent=(qty*selectedPrice).toLocaleString("fr-FR")+" MRU"; }
-    document.getElementById("ticketForm").addEventListener("submit", function(e){
+    function updateCountdown() {
+      const d = eventDate - Date.now();
+      if (d <= 0) {
+        document.getElementById("countdown").innerHTML = "<p style='grid-column:1/-1;color:var(--gold);font-weight:600;'>Événement en cours !</p>";
+        return;
+      }
+      document.getElementById("days").textContent = String(Math.floor(d / 86400000)).padStart(2, "0");
+      document.getElementById("hours").textContent = String(Math.floor((d % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    let selectedTier = "VIP", selectedPrice = 1000, quantity = 1;
+    function selectTier(tier, price, el) {
+      selectedTier = tier; selectedPrice = price;
+      document.querySelectorAll(".tier-card").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("selectedTierLabel").textContent = tier;
+      updateTotal();
+    }
+    function changeQty(delta) {
+      quantity = Math.min(10, Math.max(1, quantity + delta));
+      document.getElementById("qtyDisplay").textContent = quantity;
+      document.getElementById("quantity").value = quantity;
+      updateTotal();
+    }
+    function updateTotal() {
+      document.getElementById("totalPrice").textContent = (quantity * selectedPrice).toLocaleString("fr-FR") + " MRU";
+    }
+
+    document.getElementById("ticketForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const name=document.getElementById("fullName").value.trim();
-      const phone=document.getElementById("phone").value.trim();
-      const qty=parseInt(document.getElementById("quantity").value,10);
-      const total=qty*selectedPrice;
-      const ref="BTE-"+Math.floor(100000+Math.random()*900000);
-      // ✅ CORRIGÉ : Le QR contient UNIQUEMENT la référence, pour que le scan marche
-      const qrData = ref;
-      document.getElementById("qrImage").src=`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrData)}`;
-      document.getElementById("ticketDetails").innerHTML=`<strong>Référence :</strong> ${ref}<br><strong>Nom :</strong> ${name}<br><strong>Téléphone :</strong> ${phone}<br><strong>Catégorie :</strong> ${selectedTier} (${qty} ticket${qty>1?'s':''})<br><strong>Total :</strong> ${total.toLocaleString("fr-FR")} MRU<br><strong>Statut :</strong> ⏳ EN ATTENTE DE VALIDATION`;
-      const waMsg=`Bonjour Bougal Tall Events, je veux valider mon billet Dîner de Gala 02 Janvier 2027.%0A%0ARéf: ${ref}%0ANom: ${name}%0ATél: ${phone}%0ATicket: ${selectedTier} x${qty}%0ATotal: ${total} MRU%0A%0AJe vous envoie ma preuve de paiement + capture du QR.`;
-      document.getElementById("whatsappBtn").href=`https://wa.me/22237045313?text=${waMsg}`;
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const total = quantity * selectedPrice;
+      const ref = "BTE-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("qrImage").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(ref)}`;
+      document.getElementById("ticketDetails").innerHTML =
+        `<strong>Référence :</strong> ${ref}<br><strong>Nom :</strong> ${name}<br><strong>Téléphone :</strong> ${phone}<br><strong>Catégorie :</strong> ${selectedTier} (${quantity})<br><strong>Total :</strong> ${total.toLocaleString("fr-FR")} MRU<br><strong>Statut :</strong> ⏳ EN ATTENTE DE VALIDATION`;
+      const waMsg = `Bonjour Bougal Tall Events, je veux valider mon billet Dîner de Gala 02 Janvier 2027.%0A%0ARéf: ${ref}%0ANom: ${name}%0ATél: ${phone}%0ATicket: ${selectedTier} x${quantity}%0ATotal: ${total} MRU%0A%0AJe vous envoie ma preuve de paiement + capture du QR.`;
+      document.getElementById("whatsappBtn").href = `https://wa.me/22237045313?text=${waMsg}`;
       document.getElementById("ticketModal").classList.add("active");
     });
-    function openLightbox(){document.getElementById("lightboxModal").classList.add("active");}
-    function closeModal(id){document.getElementById(id).classList.remove("active");}
+
+    function openLightbox() { document.getElementById("lightboxModal").classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
   </script>
 </body>
 </html>
